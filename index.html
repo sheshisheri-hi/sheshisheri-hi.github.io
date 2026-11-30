@@ -8,6 +8,7 @@
   <meta name="author" content="Sheshi Sheri" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="canonical" href="https://sheshisheri-hi.github.io/" />
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
   <div class="grid-overlay" aria-hidden="true"></div>
@@ -49,8 +50,9 @@
       </aside>
     </header>
 
-    <section id="do">
+    <section id="do" class="reveal">
       <div class="section-head">
+        <p class="section-kicker">Focus</p>
         <h2>What I do</h2>
         <p>Four threads that run through my work — from legacy systems to AI-native apps.</p>
       </div>
@@ -74,8 +76,9 @@
       </div>
     </section>
 
-    <section id="experience">
+    <section id="experience" class="reveal">
       <div class="section-head">
+        <p class="section-kicker">Career</p>
         <h2>Experience</h2>
         <p>Roles and years — more context on LinkedIn.</p>
       </div>
@@ -113,8 +116,9 @@
       </div>
     </section>
 
-    <section id="skills">
+    <section id="skills" class="reveal">
       <div class="section-head">
+        <p class="section-kicker">Stack</p>
         <h2>Skills &amp; stack</h2>
         <p>The working set, grouped the way I actually use it.</p>
       </div>
@@ -156,8 +160,9 @@
       </div>
     </section>
 
-    <section id="certs">
+    <section id="certs" class="reveal">
       <div class="section-head">
+        <p class="section-kicker">Credentials</p>
         <h2>Certifications &amp; continuous learning</h2>
         <p>Credentials help; staying current matters more.</p>
       </div>
@@ -186,8 +191,9 @@
       </div>
     </section>
 
-    <section id="education">
+    <section id="education" class="reveal">
       <div class="section-head">
+        <p class="section-kicker">Studies</p>
         <h2>Education</h2>
       </div>
       <div class="card edu-line">
@@ -195,8 +201,9 @@
       </div>
     </section>
 
-    <section id="work">
+    <section id="work" class="reveal">
       <div class="section-head">
+        <p class="section-kicker">Selected work</p>
         <h2>Pinned showcases</h2>
         <p>Public repositories pinned on GitHub — selected showcases across orchestration, testing, tooling, and agent security.</p>
       </div>
@@ -228,7 +235,7 @@
       </div>
     </section>
 
-    <section id="connect" class="cta-band">
+    <section id="connect" class="cta-band reveal">
       <h2>Let's connect</h2>
       <p>Happy to talk cloud modernization, production architecture, security, and operability.</p>
       <div class="cta-row">
@@ -248,5 +255,20 @@
       </span>
     </footer>
   </div>
+  <script>
+    (function () {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (!("IntersectionObserver" in window)) return;
+      var nodes = document.querySelectorAll(".reveal");
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-in");
+          io.unobserve(entry.target);
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+      nodes.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
 </body>
 </html>

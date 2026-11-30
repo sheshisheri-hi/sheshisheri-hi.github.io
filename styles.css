@@ -590,3 +590,118 @@ footer a:hover { text-decoration: underline; }
     margin-bottom: 0.25rem;
   }
 }
+
+/* Visual rhythm: full-bleed bands, dividers, kickers, scroll reveal */
+:root {
+  --content: 1080px;
+  --gutter: max(1rem, calc((100% - var(--content)) / 2));
+}
+
+html { overflow-x: hidden; }
+
+.wrap {
+  width: 100%;
+}
+
+.nav,
+footer {
+  margin-left: var(--gutter);
+  margin-right: var(--gutter);
+}
+
+.hero {
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+section {
+  position: relative;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+/* Subtle tinted band on every other section, full-bleed */
+section:nth-of-type(even)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(56, 189, 248, 0.045),
+    rgba(129, 140, 248, 0.03) 55%,
+    rgba(56, 189, 248, 0.035)
+  );
+}
+
+/* Soft gradient line + glow at the top of each section */
+section:not(.cta-band)::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: 72px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 55% 72px at 50% 0%, rgba(56, 189, 248, 0.1), transparent 70%),
+    linear-gradient(90deg, transparent 8%, rgba(56, 189, 248, 0.22) 50%, transparent 92%) top center / 76% 1px no-repeat;
+}
+
+section.cta-band {
+  margin-left: var(--gutter);
+  margin-right: var(--gutter);
+  padding: 2rem;
+}
+
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.55rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.section-kicker::before {
+  content: "";
+  width: 1.35rem;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.45);
+}
+
+/* Visible by default; JS enhances with a gentle fade/slide */
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+html.js .reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  html.js .reveal,
+  html.js .reveal.is-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
