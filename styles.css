@@ -434,3 +434,274 @@ footer {
 
 footer a { color: var(--accent); text-decoration: none; }
 footer a:hover { text-decoration: underline; }
+
+/* Theme cards (What I do) */
+.theme-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 720px) {
+  .theme-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.theme h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.45rem;
+}
+
+.theme p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Grouped skills */
+.skill-groups {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 720px) {
+  .skill-groups { grid-template-columns: 1fr 1fr; }
+}
+
+.skill-group h3 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  margin-bottom: 0.85rem;
+}
+
+/* Timeline years */
+.tl-item .when {
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-family: var(--mono);
+}
+
+/* Education */
+.edu-line p {
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Stack the logo above links when the seven-item nav would wrap */
+@media (max-width: 960px) {
+  .nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+  .nav-links {
+    justify-content: flex-start;
+  }
+}
+
+/* Compact skills table */
+.skills-table-wrap {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.skills-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.skills-table th,
+.skills-table td {
+  padding: 0.55rem 1.15rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.skills-table thead th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  background: rgba(11, 15, 25, 0.45);
+  border-bottom: 1px solid var(--border);
+}
+
+.skills-table tbody th {
+  width: 1%;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.skills-table tbody td {
+  font-size: 0.92rem;
+  color: #cbd5e1;
+  line-height: 1.5;
+  border-bottom: 1px solid var(--border);
+}
+
+.skills-table tbody tr:last-child th,
+.skills-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+@media (min-width: 600px) and (max-width: 839px) {
+  .skills-table tbody th {
+    width: 30%;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 599px) {
+  .skills-table thead {
+    display: none;
+  }
+
+  .skills-table,
+  .skills-table tbody,
+  .skills-table tr,
+  .skills-table th,
+  .skills-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .skills-table tbody tr {
+    padding: 0.75rem 1.15rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .skills-table tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .skills-table tbody th,
+  .skills-table tbody td {
+    width: auto;
+    padding: 0;
+    border-bottom: none;
+  }
+
+  .skills-table tbody th {
+    margin-bottom: 0.25rem;
+  }
+}
+
+/* Visual rhythm: full-bleed bands, dividers, kickers, scroll reveal */
+:root {
+  --content: 1080px;
+  --gutter: max(1rem, calc((100% - var(--content)) / 2));
+}
+
+html { overflow-x: hidden; }
+
+.wrap {
+  width: 100%;
+}
+
+.nav,
+footer {
+  margin-left: var(--gutter);
+  margin-right: var(--gutter);
+}
+
+.hero {
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+section {
+  position: relative;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+/* Subtle tinted band on every other section, full-bleed */
+section:nth-of-type(even)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(56, 189, 248, 0.045),
+    rgba(129, 140, 248, 0.03) 55%,
+    rgba(56, 189, 248, 0.035)
+  );
+}
+
+/* Soft gradient line + glow at the top of each section */
+section:not(.cta-band)::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: 72px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 55% 72px at 50% 0%, rgba(56, 189, 248, 0.1), transparent 70%),
+    linear-gradient(90deg, transparent 8%, rgba(56, 189, 248, 0.22) 50%, transparent 92%) top center / 76% 1px no-repeat;
+}
+
+section.cta-band {
+  margin-left: var(--gutter);
+  margin-right: var(--gutter);
+  padding: 2rem;
+}
+
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.55rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.section-kicker::before {
+  content: "";
+  width: 1.35rem;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.45);
+}
+
+/* Visible by default; JS enhances with a gentle fade/slide */
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+html.js .reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  html.js .reveal,
+  html.js .reveal.is-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
