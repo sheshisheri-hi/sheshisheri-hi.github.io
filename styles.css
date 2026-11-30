@@ -434,3 +434,66 @@ footer {
 
 footer a { color: var(--accent); text-decoration: none; }
 footer a:hover { text-decoration: underline; }
+
+/* Theme cards (What I do) */
+.theme-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 720px) {
+  .theme-grid { grid-template-columns: 1fr 1fr; }
+}
+
+.theme h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.45rem;
+}
+
+.theme p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Grouped skills */
+.skill-groups {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 720px) {
+  .skill-groups { grid-template-columns: 1fr 1fr; }
+}
+
+.skill-group h3 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  margin-bottom: 0.85rem;
+}
+
+/* Timeline years */
+.tl-item .when {
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-family: var(--mono);
+}
+
+/* Education */
+.edu-line p {
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Stack the logo above links when the seven-item nav would wrap */
+@media (max-width: 960px) {
+  .nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+  .nav-links {
+    justify-content: flex-start;
+  }
+}
