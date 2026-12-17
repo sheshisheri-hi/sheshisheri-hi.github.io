@@ -1,6 +1,6 @@
 # sheshisheri-hi.github.io
 
-Personal site for **Sheshi Sheri** — Director, Cloud Application Architecture.
+Personal site for **Sheshi Sheri** — Director, Cloud Application Architecture. Presents cloud and AI architecture work through decisions, governance, and business outcomes.
 
 - Live: [https://sheshisheri-hi.github.io/](https://sheshisheri-hi.github.io/)
 - GitHub: [https://github.com/sheshisheri-hi](https://github.com/sheshisheri-hi)

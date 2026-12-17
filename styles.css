@@ -705,3 +705,34 @@ html.js .reveal.is-in {
     transition: none;
   }
 }
+
+/* Three-column capabilities table: column widths and mobile labels */
+.skills-table td.decision {
+  color: #cbd5e1;
+}
+
+@media (min-width: 600px) {
+  .skills-table td.decision { width: 38%; }
+  .skills-table td.skills { width: 40%; color: var(--muted); }
+}
+
+@media (max-width: 599px) {
+  .skills-table tbody td.decision::before,
+  .skills-table tbody td.skills::before {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--muted);
+    margin: 0.6rem 0 0.15rem;
+  }
+  .skills-table tbody td.decision::before { content: "Decisions I use them for"; }
+  .skills-table tbody td.skills::before { content: "Skills"; }
+}
+
+.work-more {
+  margin-top: 1.25rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
